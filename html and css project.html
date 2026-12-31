@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deskmate store</title>
+<meta name="claude:search" content="A demo online shop for desk gear, built with only HTML and CSS. Visitors browse six products, add them to a cart and see the item count and list update.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#17203a;--soft:#56607a;--blue:#2f49d1;--sun:#ffc933;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10152a;--card:#1a213b;--ink:#eef1fb;--soft:#a9b2cf;--blue:#8fa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10152a;--card:#1a213b;--ink:#eef1fb;--soft:#a9b2cf;--blue:#8fa2ff;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;counter-reset:cart total;padding-bottom:80px}
+h1,h2,h3,.logo,.price{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+#p1:checked{counter-increment:cart total 1999}
+#p2:checked{counter-increment:cart total 2499}
+#p3:checked{counter-increment:cart total 899}
+#p4:checked{counter-increment:cart total 749}
+#p5:checked{counter-increment:cart total 1299}
+#p6:checked{counter-increment:cart total 299}
+.shelf{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.shelf input{position:absolute;opacity:0}
+.shelf label{border:2px solid var(--blue);border-radius:99px;padding:6px 18px;cursor:pointer;font-weight:700}
+.shelf input:checked+label{background:var(--blue);color:var(--bg)}
+.shelf input:focus-visible+label{outline:3px solid var(--sun);outline-offset:2px}
+main:has(#f-tech:checked) .item:nth-child(n+4),main:has(#f-study:checked) .item:nth-child(-n+3){position:absolute;visibility:hidden;width:0;height:0;overflow:hidden}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#17203a;color:#fff;border-radius:99px;padding:10px 12px 10px 22px;display:none;gap:16px;align-items:center;white-space:nowrap;box-shadow:0 8px 24px #0005;z-index:2}
+main:has(.pick:checked) .bar{display:flex}
+.bar a{background:var(--sun);color:#17203a;border-radius:99px;padding:6px 16px;font-weight:700;text-decoration:none}
+.n::before{content:counter(cart)}
+.sum::before{content:"₹" counter(total);font-weight:800}
+.art{font-size:clamp(3rem,9vw,6rem);transform:rotate(-8deg);white-space:nowrap}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;gap:12px}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px}
+.logo{font-size:1.4rem;font-weight:800;margin:0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:3;border-bottom:1px solid #8884}
+.offer{background:var(--sun);color:#17203a;text-align:center;font-weight:700;padding:6px 12px}
+html{scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.pic svg{width:110px;height:110px;fill:#fff;stroke:#17203a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.perks div{background:var(--card);border-radius:14px;padding:14px 18px}
+.pay{display:grid;gap:10px;max-width:420px;margin-top:20px}
+.pay input:not([type=checkbox]),.pay textarea{font:inherit;padding:10px;border-radius:10px;border:1px solid #8888;background:var(--bg);color:var(--ink);width:100%}
+#order{position:absolute;opacity:0}
+.place{background:var(--blue);color:var(--bg);text-align:center;border-radius:10px;padding:12px;font-weight:700;cursor:pointer}
+#order:focus-visible+.place{outline:3px solid var(--sun)}
+.thanks,#checkout{display:none}
+main:has(.pick:checked) #checkout{display:grid}
+.pay:has(:invalid) .place{opacity:.45;pointer-events:none}
+.pay:has(:invalid) #order{visibility:hidden}
+.pay:not(:has(:invalid)):has(#order:checked) .thanks{display:block}
+.hero{background:radial-gradient(#ffffff30 1.5px,transparent 2px) 0 0/22px 22px,#2f49d1;color:#fff;border-radius:28px;padding:56px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.hero h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;max-width:14ch}
+.hero a{display:inline-block;margin-top:20px;background:var(--sun);color:#17203a;padding:12px 22px;border-radius:99px;font-weight:700;text-decoration:none}
+h2{margin:40px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.item{background:var(--card);border-radius:18px;padding:14px;transition:transform .2s}
+.item:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){.item{transition:none}html{scroll-behavior:auto}}
+.pic{height:150px;border-radius:10px;display:grid;place-items:center;font-size:4.5rem;background:var(--c)}
+.item h3{margin-top:12px}
+.item p{color:var(--soft)}
+.price{display:block;font-size:1.25rem;font-weight:700;margin:6px 0 10px}
+.pick{position:absolute;opacity:0;pointer-events:none}
+.buy{display:block;text-align:center;border:2px solid var(--blue);color:var(--blue);border-radius:10px;padding:9px;font-weight:700;cursor:pointer}
+.buy::after{content:"Add to cart"}
+.pick:checked{counter-increment:cart}
+.pick:checked+.buy{background:var(--sun);border-color:var(--sun);color:#17203a}
+.pick:checked+.buy::after{content:"Added (tap to remove)"}
+.pick:focus-visible+.buy{outline:3px solid var(--ink);outline-offset:2px}
+#cart{background:var(--card);border-radius:16px;padding:24px;margin-top:40px}
+#cart h2{margin:0 0 8px}
+.count::before{content:counter(cart);font-weight:800}
+#cart li,.empty{display:none}
+.empty{display:block}
+main:has(.pick:checked) .empty{display:none}
+main:has(#p1:checked) .l1,main:has(#p2:checked) .l2,main:has(#p3:checked) .l3,main:has(#p4:checked) .l4,main:has(#p5:checked) .l5,main:has(#p6:checked) .l6{display:list-item}
+footer{color:var(--soft);padding-top:32px;padding-bottom:32px}
+</style>
+</head>
+<body>
+<div class="offer">Demo sale: student picks for the new semester</div>
+<div class="top"><nav class="wrap">
+  <p class="logo">Deskmate</p>
+  <div><a href="#shop">Shop</a><a href="#help">Help</a><a href="#cart">🛒 Cart</a></div>
+</nav></div>
+<main class="wrap">
+  <header class="hero">
+    <div><h1>Gear for late-night study sessions</h1>
+    <a href="#shop">Browse products</a></div>
+    <div class="art" aria-hidden="true">🎧💡📓</div>
+  </header>
+
+  <div class="perks"><div><b>Free delivery</b><br>On orders over ₹999</div><div><b>7-day returns</b><br>Simple exchange or refund</div><div><b>Cash on delivery</b><br>Pay when it arrives</div></div>
+
+  <h2 id="shop">Products</h2>
+  <div class="shelf">
+    <input type="radio" name="f" id="f-all" checked><label for="f-all">All</label>
+    <input type="radio" name="f" id="f-tech"><label for="f-tech">Tech</label>
+    <input type="radio" name="f" id="f-study"><label for="f-study">Study</label>
+  </div>
+  <div class="grid">
+    <article class="item"><div class="pic" style="--c:#ffd9c7"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="none" d="M18 62V48a32 32 0 0 1 64 0v14"/><rect x="12" y="56" width="20" height="30" rx="8"/><rect x="68" y="56" width="20" height="30" rx="8"/></svg></div><h3>Headphones</h3><p>Soft ear cups, deep bass.</p><span class="price">₹1,999</span><input type="checkbox" class="pick" id="p1"><label class="buy" for="p1"></label></article>
+    <article class="item"><div class="pic" style="--c:#cfe3ff"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="28" width="88" height="46" rx="8"/><path d="M18 40h2m12 0h2m12 0h2m12 0h2m12 0h2M18 52h2m12 0h2m12 0h2m12 0h2m12 0h2M30 63h40"/></svg></div><h3>Keyboard</h3><p>Compact mechanical keys.</p><span class="price">₹2,499</span><input type="checkbox" class="pick" id="p2"><label class="buy" for="p2"></label></article>
+    <article class="item"><div class="pic" style="--c:#d5f2dc"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="28" y="10" width="44" height="80" rx="22"/><path d="M28 44h44M50 10v34"/></svg></div><h3>Mouse</h3><p>Light and wireless.</p><span class="price">₹899</span><input type="checkbox" class="pick" id="p3"><label class="buy" for="p3"></label></article>
+    <article class="item"><div class="pic" style="--c:#fff0b8"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="none" d="M38 86L62 58 42 30"/><path d="M16 40l18-26 22 16z"/><rect x="20" y="84" width="40" height="8" rx="4"/></svg></div><h3>Desk lamp</h3><p>Three brightness levels.</p><span class="price">₹749</span><input type="checkbox" class="pick" id="p4"><label class="buy" for="p4"></label></article>
+    <article class="item"><div class="pic" style="--c:#eadcff"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="none" d="M36 24V14h28v10"/><rect x="20" y="22" width="60" height="70" rx="20"/><rect x="32" y="56" width="36" height="26" rx="6"/></svg></div><h3>Backpack</h3><p>Fits a 15-inch laptop.</p><span class="price">₹1,299</span><input type="checkbox" class="pick" id="p5"><label class="buy" for="p5"></label></article>
+    <article class="item"><div class="pic" style="--c:#ffd6e4"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="10" width="56" height="80" rx="6"/><path d="M36 10v80M16 26h14M16 50h14M16 74h14M48 30h20"/></svg></div><h3>Notebook set</h3><p>Pack of three, dotted.</p><span class="price">₹299</span><input type="checkbox" class="pick" id="p6"><label class="buy" for="p6"></label></article>
+  </div>
+
+  <section id="cart">
+    <h2>Your cart</h2>
+    <p>Items: <span class="count"></span>, total: <span class="sum"></span></p>
+    <p class="empty">Your cart is empty. Add something from the products above.</p>
+    <ul>
+      <li class="l1">Headphones, ₹1,999</li><li class="l2">Keyboard, ₹2,499</li><li class="l3">Mouse, ₹899</li>
+      <li class="l4">Desk lamp, ₹749</li><li class="l5">Backpack, ₹1,299</li><li class="l6">Notebook set, ₹299</li>
+    </ul>
+    <div class="pay" id="checkout">
+      <h3>Delivery details (demo, nothing is sent)</h3>
+      <input required placeholder="Full name" aria-label="Full name">
+      <input required inputmode="numeric" pattern="[0-9]{6}" placeholder="PIN code (6 digits)" aria-label="PIN code">
+      <textarea required rows="3" placeholder="Address" aria-label="Address"></textarea>
+      <input type="checkbox" id="order"><label class="place" for="order">Place demo order</label>
+      <p class="thanks">✅ Demo complete. No order was placed and no money was taken.</p>
+    </div>
+  </section>
+  <h2 id="help">Help</h2>
+  <details><summary>How long does delivery take?</summary><p>In this demo, 3 to 5 days.</p></details>
+  <details><summary>Can I return an item?</summary><p>Yes, within 7 days in this demo.</p></details>
+  <div class="bar"><span>Items: <b class="n"></b>, <span class="sum"></span></span><a href="#cart">View cart</a></div>
+</main>
+<footer class="wrap">Deskmate is a demo store. No orders or payments are processed.</footer>
+</body>
+</html>
